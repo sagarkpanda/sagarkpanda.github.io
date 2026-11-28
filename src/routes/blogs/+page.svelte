@@ -1,4 +1,6 @@
 <script lang="ts">
+  import JsonLd from '$lib/JsonLd.svelte';
+  import { breadcrumbList } from '$lib/seo';
   import type { PageData } from './$types';
   import PostCard from '$lib/PostCard.svelte';
   import BlogPagination from '$lib/BlogPagination.svelte';
@@ -14,6 +16,8 @@
   <meta property="og:title" content="Blogs | Sagar Panda" />
   <meta property="og:image" content="https://sagarpanda.com/images/og-image.png" />
 </svelte:head>
+
+<JsonLd data={breadcrumbList([['Home', '/'], ['Blogs', '/blogs/']])} />
 
 <main id="main-content" class="shell page-shell">
   <section class="section">

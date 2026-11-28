@@ -1,4 +1,6 @@
 <script lang="ts">
+  import JsonLd from '$lib/JsonLd.svelte';
+  import { breadcrumbList } from '$lib/seo';
   import PostCard from '$lib/PostCard.svelte';
   import BlogPagination from '$lib/BlogPagination.svelte';
 
@@ -9,6 +11,8 @@
   <title>Blogs — Page {data.page} | Sagar Panda</title>
   <link rel="canonical" href={'https://sagarpanda.com/blogs/page/' + data.page + '/'} />
 </svelte:head>
+
+<JsonLd data={breadcrumbList([['Home', '/'], ['Blogs', '/blogs/'], [`Page ${data.page}`, `/blogs/page/${data.page}/`]])} />
 
 <main id="main-content" class="shell page-shell">
   <section class="section">

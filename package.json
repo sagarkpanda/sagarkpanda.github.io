@@ -7,7 +7,7 @@
     "dev": "vite dev --host 0.0.0.0",
     "predev": "node generate-search-index.mjs",
     "build": "vite build",
-    "prebuild": "node generate-search-index.mjs",
+    "prebuild": "node generate-search-index.mjs && node generate-icon-sprite.mjs",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "prepare": "svelte-kit sync",
