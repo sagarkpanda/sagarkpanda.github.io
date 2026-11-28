@@ -2697,6 +2697,30 @@ html.dark .hljs-deletion{
 }
 
 
+/* Sticky footer layout */
+html,
+body {
+  min-height: 100%;
+}
+
+.site-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+#main-content {
+  flex: 1 0 auto;
+}
+
+.footer-shell {
+  width: 100%;
+  margin-top: auto;
+}
+
+
+
 /* =========================================================
    RESPONSIVE — 520px
    ========================================================= */

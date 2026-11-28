@@ -1,3 +1,4 @@
+
 <script lang="ts">
   import '../app.css';
   import SiteHeader from '$lib/SiteHeader.svelte';
@@ -45,16 +46,18 @@
   />
 </svelte:head>
 
-<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="site-layout">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<SiteHeader {dark} onToggleTheme={toggleTheme} />
+  <SiteHeader {dark} onToggleTheme={toggleTheme} />
 
-<div id="main-content">
-  {@render children()}
+  <main id="main-content">
+    {@render children()}
+  </main>
+
+  <div class="shell footer-shell">
+    <Footer />
+  </div>
+
+  <ScrollToTop />
 </div>
-
-<div class="shell">
-  <Footer />
-</div>
-
-<ScrollToTop />
