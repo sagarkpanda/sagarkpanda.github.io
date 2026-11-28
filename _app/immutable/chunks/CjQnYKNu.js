@@ -1,1 +1,0 @@
-const i="https://sagarpanda.com";function m(t){return{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:t.map(([e,s],a)=>({"@type":"ListItem",position:a+1,name:e,item:i+s}))}}export{m as b};
