@@ -1,15 +1,14 @@
 name: Push To svelte-pages Branch
 
 on:
-  push:
+  pull_request:
     branches:
-      - svelte
-      # - main
-    paths-ignore:
-      - 'README.md'
-      - 'LICENSE'
-      - '.github/workflows/*release*'
-      - '.github/workflows/snyk-security.yml'
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+
   workflow_dispatch:
 
 permissions:
@@ -24,6 +23,9 @@ env:
 
 jobs:
   build:
+    # Only allow PRs originating from this repository
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+
     runs-on: ubuntu-latest
 
     steps:
