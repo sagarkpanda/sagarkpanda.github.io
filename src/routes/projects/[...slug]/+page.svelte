@@ -1,4 +1,6 @@
 <script lang="ts">
+  import JsonLd from '$lib/JsonLd.svelte';
+  import { breadcrumbList } from '$lib/seo';
   import type { PageData } from './$types';
   import MarkdownRenderer from '$lib/MarkdownRenderer.svelte';
 
@@ -41,6 +43,8 @@
   <meta property="og:image" content="https://sagarpanda.com/images/og-image.png" />
   <meta name="description" content={description} />
 </svelte:head>
+
+<JsonLd data={breadcrumbList([['Home', '/'], ['Projects', '/projects/'], [title, project.route]])} />
 
 <main id="main-content" class="shell">
   <article>
