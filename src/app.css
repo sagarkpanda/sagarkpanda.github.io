@@ -761,12 +761,6 @@ h3{
    POSTS
    ========================================================= */
 
-.post-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
 .post-row{
   display:grid;
   grid-template-columns:150px 1fr;
@@ -1112,16 +1106,7 @@ h3{
 }
 
 .image-lightbox{
-  position:fixed;
-  inset:0;
-  z-index:200;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:32px;
-  background:rgba(0,0,0,.82);
   backdrop-filter:blur(6px);
-  cursor:zoom-out;
   animation:image-lightbox-fade-in .22s ease-out;
 }
 
@@ -1257,8 +1242,6 @@ h3{
   gap:12px;
   padding:10px 14px;
   border-bottom:1px solid var(--line);
-  background:color-mix(in srgb,var(--panel) 38%,var(--code));
-  color:var(--muted);
 }
 
 .code-summary-left{
@@ -1270,7 +1253,6 @@ h3{
 
 .code-language,
 .code-summary-left>span:last-child{
-  color:var(--accent);
   font-size:10px;
   font-weight:700;
   text-transform:uppercase;
@@ -1856,17 +1838,13 @@ html.dark .hljs-deletion{
 }
 
 .pagination{
-  display:flex;
   align-items:center;
-  justify-content:center;
-  gap:28px;
   margin:28px 0 34px;
   color:var(--muted);
   font-size:13px;
 }
 
 .pagination a{
-  color:var(--accent);
   text-decoration:none;
 }
 
@@ -3174,12 +3152,6 @@ html.dark .article-header p{
 /* =========================================================
    ABOUT — INTEGRATED SKILLS
    ========================================================= */
-
-.about-skills{
-  margin-top:46px;
-  padding-top:34px;
-  border-top:1px solid var(--line);
-}
 
 .about-skills h3{
   margin:0 0 18px;
