@@ -1,0 +1,154 @@
+name: Deploy SvelteKit
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'LICENSE'
+      - '.github/workflows/*release*'
+      - '.github/workflows/svltpages-branch.yml'
+      - '.github/workflows/snyk-security.yml'
+
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')) && 'svelte-pages' || 'github-pages' }}
+  cancel-in-progress: true
+
+env:
+  VITE_SITE_URL: https://sagarpanda.com
+
+jobs:
+  deploy-pages:
+    name: Build and Deploy to GitHub Pages
+    if: |
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version: "1.4.2"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build project
+        run: bun run build
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: ./out
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+
+  deploy-branch:
+    name: Build and Push to svelte-pages
+    if: |
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref != 'refs/heads/main')
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout PR source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version: "1.4.2"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build SvelteKit
+        run: bun run build
+
+      - name: Verify build output
+        run: |
+          set -e
+
+          test -d out || {
+            echo "Build output directory ./out does not exist"
+            exit 1
+          }
+
+          test -f out/index.html || {
+            echo "out/index.html does not exist"
+            exit 1
+          }
+
+          echo "Build output verified successfully"
+
+      - name: Deploy to svelte-pages branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+
+          git clone \
+            --branch svelte-pages \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            deploy
+
+          cd deploy
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name ".git" -exec rm -rf {} +
+
+          cp -a ../out/. .
+
+          touch .nojekyll
+          echo "sagarpanda.com" > CNAME
+
+          test -f index.html
+          test -f .nojekyll
+          test -f CNAME
+
+          git add -A
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Deployment: ${GITHUB_SHA}"
+            git push origin svelte-pages
+          else
+            echo "No deployment changes detected"
+          fi
