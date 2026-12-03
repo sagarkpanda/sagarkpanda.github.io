@@ -53,7 +53,7 @@ jobs:
           path: ./out
 
   deploy:
-    name: Deploy to GitHub Pages
+    name: Deploy
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
