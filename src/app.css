@@ -2688,7 +2688,7 @@ body {
   flex-direction: column;
 }
 
-#main-content {
+.site-content {
   flex: 1 0 auto;
 }
 

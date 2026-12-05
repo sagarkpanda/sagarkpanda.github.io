@@ -48,7 +48,8 @@
           sameAs: [
             'https://github.com/sagarkpanda',
             'https://www.linkedin.com/in/sagarkpanda/',
-            'https://sagarkpanda.medium.com/'
+            'https://sagarkpanda.medium.com/',
+            'https://bsky.app/profile/sagarpanda.com'
           ]
         }
       },
