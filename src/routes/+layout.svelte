@@ -51,9 +51,9 @@
 
   <SiteHeader {dark} onToggleTheme={toggleTheme} />
 
-  <main id="main-content">
+  <div class="site-content">
     {@render children()}
-  </main>
+  </div>
 
   <div class="shell footer-shell">
     <Footer />
