@@ -7,6 +7,15 @@ export const site = {
   avatar: "/images/circle_profile.webp",
   role: "DevOps & Cloud Infrastructure Engineer",
   bio: "A DevOps engineer focused on cloud infrastructure, automation, and scalable platforms. I enjoy designing resilient systems, improving deployment pipelines, and making software delivery faster and more reliable.",
+  // Shown as the "Open to work" chip next to the name and the card at the end of About.
+  // Set enabled to false to hide both.
+  openToWork: {
+    enabled: true,
+    roles: ["DevOps Engineer", "Cloud Infrastructure Engineer"],
+    workMode: "Remote",
+    employment: ["Full-time"],
+    focus: ["AWS", "Kubernetes", "Terraform", "GitOps", "CI/CD", "Observability", "DevSecOps"]
+  },
   social: [
     ["GitHub", "https://github.com/sagarkpanda"],
     ["LinkedIn", "https://www.linkedin.com/in/sagarkpanda/"],
