@@ -10,7 +10,7 @@ export const site = {
   // Shown as the "Open to work" chip next to the name and the card at the end of About.
   // Set enabled to false to hide both.
   openToWork: {
-    enabled: true,
+    enabled: false,
     roles: ["DevOps Engineer", "Cloud Infrastructure Engineer"],
     workMode: "Remote",
     employment: ["Full-time"],
