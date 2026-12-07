@@ -1,6 +1,7 @@
 <script lang="ts">
   import Section from '$lib/Section.svelte';
   import TechIcon from '$lib/TechIcon.svelte';
+  import OpenToWorkCard from '$lib/OpenToWorkCard.svelte';
   import { Activity, Boxes, Cloud, GitBranch, Layers3, ShieldCheck } from 'lucide-svelte';
   let { headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' } = $props();
   const skillGroups = [
@@ -39,4 +40,5 @@
       {/each}
     </div>
   </div>
+  <OpenToWorkCard />
 </Section>
