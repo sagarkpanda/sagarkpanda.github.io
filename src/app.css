@@ -3224,7 +3224,7 @@ html.dark .article-header p{
   gap:8px;
   padding:7px 13px;
   border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));
-  border-radius:999px;
+  border-radius:5px;
   background:color-mix(in srgb,var(--accent) 10%,transparent);
   color:var(--accent2);
   font-size:13px;
@@ -3289,7 +3289,7 @@ html.dark .article-header p{
 }
 
 .open-card-lead{
-  max-width:62ch;
+  max-width:none;
   margin:0 0 22px;
   color:var(--muted);
   line-height:1.7;
@@ -3324,7 +3324,7 @@ html.dark .article-header p{
 .open-tag{
   padding:3px 9px;
   border:1px solid var(--line);
-  border-radius:999px;
+  border-radius:5px;
   font-size:12px;
   font-weight:500;
 }
@@ -3336,6 +3336,25 @@ html.dark .article-header p{
 }
 
 @media (max-width:640px){
+  .hero-name{
+    flex-wrap:nowrap;
+    gap:8px;
+  }
+
+  .hero-name h1{
+    flex:0 1 auto;
+    min-width:0;
+    font-size:clamp(25px,7.5vw,42px);
+    white-space:nowrap;
+  }
+
+  .open-chip{
+    flex:none;
+    padding:6px 8px;
+    gap:6px;
+    font-size:11px;
+  }
+
   .open-card{padding:20px;}
   .open-card-grid{grid-template-columns:1fr;}
 }
