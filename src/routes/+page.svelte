@@ -1,4 +1,5 @@
 <script lang="ts">
+  import OpenToWorkChip from '$lib/OpenToWorkChip.svelte';
   import type { PageData } from './$types';
   import { site } from '$lib/site';
   import About from '$lib/About.svelte';
@@ -30,7 +31,7 @@
     <div class="hero-grid">
       <div><div class="avatar-wrap"><img src={site.avatar} srcset={avatarSrcset} sizes="160px" alt={site.name} width="160" height="160" loading="eager" fetchpriority="high"/></div></div>
       <div>
-        <h1>{site.name}</h1><p class="hero-role">{site.role}</p>
+        <div class="hero-name"><h1>{site.name}</h1><OpenToWorkChip /></div><p class="hero-role">{site.role}</p>
         <p class="hero-copy">I build and operate cloud infrastructure, Kubernetes platforms, CI/CD systems, and secure delivery pipelines with AWS, Terraform, GitOps, and observability.</p>
         <div class="hero-actions"><a href="/blogs/" class="button primary">read the blogs</a><a href={'mailto:' + site.email} class="button">email</a></div>
         <div class="socials" aria-label="Social links">{#each site.social.filter(([n]) => n !== 'Email') as [name, url]}<a href={url} target={url.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-label={name} title={name}><TechIcon name={socialIcons[name] ?? name} size={18}/></a>{/each}</div>
