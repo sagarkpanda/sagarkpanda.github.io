@@ -3226,13 +3226,18 @@ html.dark .article-header p{
   border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));
   border-radius:5px;
   background:color-mix(in srgb,var(--accent) 10%,transparent);
-  color:var(--accent2);
+  color:var(--text);
   font-size:13px;
   font-weight:600;
   line-height:1;
   text-decoration:none;
   white-space:nowrap;
   transition:background .2s ease,border-color .2s ease;
+}
+
+/* Keep the green chip text in dark mode; use black text in the light theme. */
+html.dark .open-chip{
+  color:var(--accent2);
 }
 
 .open-chip:hover{
