@@ -3243,23 +3243,38 @@ html.dark .article-header p{
 .open-dot{
   position:relative;
   flex:none;
-  width:8px;
-  height:8px;
+  width:13px;
+  height:13px;
+  box-sizing:border-box;
+  border:2px solid var(--accent);
+  border-radius:50%;
+  background:transparent;
+}
+
+.open-dot::before{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:5px;
+  height:5px;
   border-radius:50%;
   background:var(--accent);
+  transform:translate(-50%,-50%);
 }
 
 .open-dot::after{
   content:"";
   position:absolute;
-  inset:0;
+  inset:-2px;
+  border:1px solid var(--accent);
   border-radius:50%;
-  background:var(--accent);
+  background:transparent;
   animation:open-pulse 2s ease-out infinite;
 }
 
 @keyframes open-pulse{
-  from{transform:scale(1);opacity:.6;}
+  from{transform:scale(1);opacity:.65;}
   to{transform:scale(2.8);opacity:0;}
 }
 
