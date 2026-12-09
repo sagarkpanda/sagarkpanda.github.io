@@ -3225,7 +3225,7 @@ html.dark .article-header p{
   padding:7px 13px;
   border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));
   border-radius:5px;
-  background:color-mix(in srgb,var(--accent) 10%,transparent);
+  background:color-mix(in srgb,var(--bg) 55%,var(--panel));
   color:var(--text);
   font-size:13px;
   font-weight:600;
@@ -3237,7 +3237,7 @@ html.dark .article-header p{
 
 .open-chip:hover{
   border-color:var(--accent);
-  background:color-mix(in srgb,var(--accent) 18%,transparent);
+  background:color-mix(in srgb,var(--bg) 55%,var(--panel));
 }
 
 .open-dot{
