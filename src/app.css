@@ -3243,40 +3243,24 @@ html.dark .article-header p{
 .open-dot{
   position:relative;
   flex:none;
-  width:12px;
-  height:12px;
-  box-sizing:border-box;
-  border:2px solid var(--accent);
-  border-radius:50%;
-  background:transparent;
-}
-
-.open-dot::before{
-  content:"";
-  position:absolute;
-  top:50%;
-  left:50%;
-  width:7px;
-  height:7px;
+  width:8px;
+  height:8px;
   border-radius:50%;
   background:var(--accent);
-  transform:translate(-50%,-50%);
 }
 
 .open-dot::after{
   content:"";
   position:absolute;
   inset:0;
-  box-sizing:border-box;
-  border:1px solid var(--accent);
   border-radius:50%;
-  background:transparent;
-  animation:open-pulse 2s ease-in-out infinite;
+  background:var(--accent);
+  animation:open-pulse 2s ease-out infinite;
 }
 
 @keyframes open-pulse{
-  0%,100%{opacity:.25;}
-  50%{opacity:.75;}
+  from{transform:scale(1);opacity:.6;}
+  to{transform:scale(2.8);opacity:0;}
 }
 
 @media (prefers-reduced-motion:reduce){
