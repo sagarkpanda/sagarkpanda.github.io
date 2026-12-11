@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: svelte-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   VITE_SITE_URL: https://sagarpanda.com
