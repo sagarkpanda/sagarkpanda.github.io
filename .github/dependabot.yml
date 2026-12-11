@@ -3,13 +3,18 @@
 # Please see the documentation for all configuration options:
 # https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
-updates:
-  - package-ecosystem: bun
-    directory: /
-    schedule:
-      interval: daily
 
-  - package-ecosystem: github-actions
-    directory: /
+version: 2
+
+updates:
+  # Bun dependencies
+  - package-ecosystem: "bun"
+    directory: "/"
     schedule:
-      interval: daily
+      interval: "daily"
+
+  # GitHub Actions dependencies
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
