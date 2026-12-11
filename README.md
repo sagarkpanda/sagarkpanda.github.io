@@ -42,7 +42,7 @@ Personal website of **Sagar Panda**, a DevOps Engineer, featuring technical blog
 
 ## 🚀 Deployment Status
 
-[![Deploy Next.js to GitHub Pages](https://github.com/sagarkpanda/sagarkpanda.github.io/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/sagarkpanda/sagarkpanda.github.io/actions/workflows/deploy-pages.yml)
+[![Deploy SveleteKit to GH Pages](https://github.com/sagarkpanda/sagarkpanda.github.io/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/sagarkpanda/sagarkpanda.github.io/actions/workflows/deploy.yml)
 
 <!-- Built with ❤️ -->
 
