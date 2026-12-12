@@ -2571,7 +2571,7 @@ html.dark .article-header p{
 
 .article-meta-row strong{
   color:var(--text);
-  font-weight:600;
+  font-weight:400;
 }
 
 .article-meta-values{
