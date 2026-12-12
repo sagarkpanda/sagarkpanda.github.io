@@ -513,6 +513,7 @@ h3{
 .skill-category-head strong{
   display:block;
   font-size:16px;
+  font-weight:400;
 }
 
 .skill-items{
@@ -2979,7 +2980,7 @@ html.dark .article-header p{
   background:color-mix(in srgb,var(--bg) 55%,var(--panel));
   color:var(--text);
   font-size:13px;
-  font-weight:600;
+  font-weight:400;
   line-height:1;
   text-decoration:none;
   white-space:nowrap;
@@ -3063,7 +3064,7 @@ html.dark .article-header p{
 
 .open-card-grid dd{
   margin:0;
-  font-weight:600;
+  font-weight:400;
 }
 
 .open-card-grid .open-tags{
