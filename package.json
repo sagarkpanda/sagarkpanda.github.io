@@ -19,7 +19,7 @@
     "@semantic-release/release-notes-generator": "^14.1.0",
     "@sveltejs/adapter-static": "^3.0.8",
     "@sveltejs/kit": "^2.20.0",
-    "@sveltejs/vite-plugin-svelte": "^5.0.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.1.13",
     "conventional-changelog-conventionalcommits": "^9.1.0",
     "semantic-release": "^25.0.9",
