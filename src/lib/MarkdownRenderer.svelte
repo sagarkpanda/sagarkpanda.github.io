@@ -1,11 +1,19 @@
 <script lang="ts">
+  import { pushState } from '$app/navigation';
+  import { page } from '$app/state';
+  import { lockScroll } from '$lib/scrollLock';
   import { onMount } from 'svelte';
   import hljs from 'highlight.js/lib/common';
   import 'highlight.js/styles/github-dark.css';
   let { html }: { html: string } = $props();
   let root: HTMLDivElement | undefined;
-  let lightbox = $state('');
-  let lightboxAlt = $state('');
+  // The open image lives in the history entry (page.state), so Back / the back gesture closes it.
+  const lightbox = $derived(page.state.lightbox?.src ?? '');
+  const lightboxAlt = $derived(page.state.lightbox?.alt ?? '');
+  $effect(() => {
+    if (!lightbox) return;
+    return lockScroll();
+  });
   onMount(() => {
     let cancelled = false;
     const cleanups: Array<() => void> = [];
@@ -62,16 +70,16 @@
         const parent = image.parentElement;
         if (!parent) continue;
         parent.insertBefore(button, image); button.appendChild(image);
-        const click = () => { lightbox = (image as HTMLImageElement).src; lightboxAlt = (image as HTMLImageElement).alt; };
+        const click = () => pushState('', { lightbox: { src: (image as HTMLImageElement).src, alt: (image as HTMLImageElement).alt } });
         button.addEventListener('click', click); cleanups.push(() => button.removeEventListener('click', click));
       }
     };
     void enhance();
-    const keydown = (event: KeyboardEvent) => { if (event.key === 'Escape') lightbox = ''; };
+    const keydown = (event: KeyboardEvent) => { if (event.key === 'Escape') closeLightbox(); };
     window.addEventListener('keydown', keydown);
     return () => { cancelled = true; window.removeEventListener('keydown', keydown); cleanups.forEach((cleanup) => cleanup()); };
   });
-  function closeLightbox(event?: MouseEvent) { if (event && event.target !== event.currentTarget) return; lightbox = ''; }
+  function closeLightbox(event?: MouseEvent) { if (event && event.target !== event.currentTarget) return; if (page.state.lightbox) history.back(); }
 </script>
 <div bind:this={root} class="markdown-content">{@html html}</div>
-{#if lightbox}<div class="image-lightbox" role="dialog" aria-modal="true" tabindex="-1" aria-label={lightboxAlt || 'Image preview'} onclick={closeLightbox} onkeydown={(event) => { if (event.key === 'Escape') closeLightbox(); }}><button type="button" class="image-lightbox-close" aria-label="Close image" onclick={(event) => { event.stopPropagation(); lightbox = ''; }}>×</button><div class="image-lightbox-content"><img src={lightbox} alt={lightboxAlt} decoding="async"/></div></div>{/if}
+{#if lightbox}<div class="image-lightbox" role="dialog" aria-modal="true" tabindex="-1" aria-label={lightboxAlt || 'Image preview'} onclick={closeLightbox} onkeydown={(event) => { if (event.key === 'Escape') closeLightbox(); }}><button type="button" class="image-lightbox-close" aria-label="Close image" onclick={(event) => { event.stopPropagation(); closeLightbox(); }}>×</button><div class="image-lightbox-content"><img src={lightbox} alt={lightboxAlt} decoding="async"/></div></div>{/if}
