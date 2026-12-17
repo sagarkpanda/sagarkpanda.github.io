@@ -3110,3 +3110,35 @@ html.dark .article-header p{
   .open-card{padding:20px;}
   .open-card-grid{grid-template-columns:1fr;}
 }
+
+/* Scroll lock (search box / image lightbox) and search box sizing */
+html.scroll-locked,
+html.scroll-locked body{
+  overflow:hidden;
+}
+
+.search-overlay{
+  --search-top:12vh;
+  padding-top:var(--search-top);
+  overscroll-behavior:contain;
+}
+
+.search-dialog{
+  display:flex;
+  flex-direction:column;
+  max-height:calc(var(--search-vh,100dvh) - var(--search-top) - 72px);
+}
+
+.search-dialog .search-suggestions{
+  flex:0 1 auto;
+  min-height:0;
+  overflow-y:auto;
+}
+
+@media (max-width:640px){
+  .search-overlay{
+    --search-top:8vh;
+    padding-left:12px;
+    padding-right:12px;
+  }
+}
