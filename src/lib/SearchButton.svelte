@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { goto } from '$app/navigation';
+  import { goto, pushState } from '$app/navigation';
+  import { page } from '$app/state';
+  import { lockScroll } from '$lib/scrollLock';
   import { Search, X } from 'lucide-svelte';
 
   type SearchItem = {
@@ -23,7 +25,8 @@
     ['All Blog Posts', '/blogs/']
   ] as const;
 
-  let open = $state(false);
+  // Open state lives in the history entry (page.state), so Back / the back gesture closes it.
+  const open = $derived(!!page.state.search);
   let query = $state('');
   let index = $state<SearchItem[]>([]);
   let loaded = $state(false);
@@ -70,23 +73,78 @@
   }
 
   async function openSearch() {
-    open = true;
+    if (page.state.search) return;
+    pushState('', { search: true });
     void loadIndex();
     await tick();
     inputEl?.focus();
   }
 
+  // Closing = going back one history step, the same thing the Back button does.
   function close() {
-    open = false;
+    if (page.state.search) history.back();
+  }
+
+  // Leave the search entry first, then navigate, so Back from the destination
+  // returns to the page the search was opened on (with the box closed).
+  function go(href: string) {
+    if (!page.state.search) {
+      void goto(href);
+      return;
+    }
+    window.addEventListener('popstate', () => void goto(href), { once: true });
+    history.back();
+  }
+
+  function navigate(event: MouseEvent, href: string) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    go(href);
   }
 
   function submit(event?: Event) {
     event?.preventDefault();
     const q = query.trim();
     if (!q) return;
-    close();
-    void goto(`/search/?q=${encodeURIComponent(q)}`);
+    go(`/search/?q=${encodeURIComponent(q)}`);
   }
+
+  // The header has backdrop-filter, which makes it the containing block for position:fixed
+  // children, so an overlay rendered inside it is only header-sized and its backdrop
+  // misses outside taps. Move the overlay to the end of <body> so it covers the screen.
+  function portal(node: HTMLElement) {
+    document.body.appendChild(node);
+    return { destroy: () => node.remove() };
+  }
+
+  // SvelteKit handles link clicks on <html>, which a portaled overlay's links bubble up to
+  // before Svelte's delegated onclick runs. A real listener on the overlay runs first, so the
+  // search entry can be left (Back) before navigating.
+  function links(node: HTMLElement) {
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as Element).closest('a[href]');
+      if (anchor && node.contains(anchor)) navigate(event, anchor.getAttribute('href') ?? '/');
+    };
+    node.addEventListener('click', onClick);
+    return { destroy: () => node.removeEventListener('click', onClick) };
+  }
+
+  // While open: freeze page scroll and keep the dialog shorter than the visible area
+  // (the on-screen keyboard shrinks it), so there is always room to tap outside the box.
+  $effect(() => {
+    if (!open) return;
+    const unlock = lockScroll();
+    const vv = window.visualViewport;
+    const setHeight = () =>
+      document.documentElement.style.setProperty('--search-vh', `${vv?.height ?? window.innerHeight}px`);
+    setHeight();
+    vv?.addEventListener('resize', setHeight);
+    return () => {
+      unlock();
+      vv?.removeEventListener('resize', setHeight);
+      document.documentElement.style.removeProperty('--search-vh');
+    };
+  });
 
   onMount(() => {
     const handleKey = (event: KeyboardEvent) => {
@@ -184,7 +242,7 @@
 </button>
 
 {#if open}
-  <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search" use:portal use:links>
     <button class="search-backdrop" aria-label="Close search" onclick={close} type="button"></button>
 
     <div class="search-dialog">
@@ -224,7 +282,7 @@
         <div class="search-suggestions">
           <div class="search-suggestions-title">jump to section</div>
           {#each sections as [name, href]}
-            <a {href} onclick={close}>{name}<span>↗</span></a>
+            <a {href}>{name}<span>↗</span></a>
           {/each}
         </div>
       {:else}
@@ -235,7 +293,7 @@
 
           <div class="search-results-scroll">
             {#each results as { item, preview } (item.route)}
-              <a href={item.route} onclick={close}>
+              <a href={item.route}>
                 <span class="search-popup-result">
                   <strong>{item.title}</strong>
                   {#if preview}
@@ -249,7 +307,7 @@
             {#if !results.length && filteredSections.length > 0}
               <div class="search-suggestions-title">matching sections</div>
               {#each filteredSections as [name, href]}
-                <a {href} onclick={close}>{name}<span>↗</span></a>
+                <a {href}>{name}<span>↗</span></a>
               {/each}
             {/if}
           </div>
