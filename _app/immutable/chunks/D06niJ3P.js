@@ -1,0 +1,1 @@
+function e(e){if(!e)return``;let t=new Date(e);return Number.isNaN(t.getTime())?String(e):new Intl.DateTimeFormat(`en-IN`,{dateStyle:`medium`}).format(t)}export{e as t};

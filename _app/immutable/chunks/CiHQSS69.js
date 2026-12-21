@@ -1,1 +1,0 @@
-let e=0;function t(){if(typeof document>"u")return()=>{};e+=1,document.documentElement.classList.add("scroll-locked");let l=!1;return()=>{l||(l=!0,e=Math.max(0,e-1),e===0&&document.documentElement.classList.remove("scroll-locked"))}}export{t as l};
