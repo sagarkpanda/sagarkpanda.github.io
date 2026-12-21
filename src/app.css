@@ -833,9 +833,11 @@ h3{
 
 .footer{
   display:flex;
+  align-items:center;
   justify-content:space-between;
   gap:20px;
-  padding:35px 0 16px;
+  padding:35px 0 0;
+  margin:0;
   color:var(--muted);
   font-size:11px;
 }
@@ -2255,16 +2257,16 @@ html.dark .hljs-deletion{
   }
 
   .footer{
-    display:block;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:7px;
+    padding:25px 0 0;
+    margin:0;
   }
 
-  .footer span{
-    display:block;
-    margin:7px 0;
-  }
-
-  .footer span:last-child{
-    margin-bottom:0;
+  .footer > span{
+    margin:0;
   }
 
   .home{
@@ -2354,7 +2356,7 @@ html.dark .hljs-deletion{
 
   .page-shell{
     padding-top:30px;
-    padding-bottom:60px;
+    padding-bottom:0;
   }
 
 
@@ -2415,10 +2417,6 @@ html.dark .hljs-deletion{
     gap:7px;
   }
 
-  .footer{
-    flex-direction:column;
-  }
-
 }
 
 
@@ -2442,6 +2440,8 @@ body {
 .footer-shell {
   width: 100%;
   margin-top: auto;
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
 
 
