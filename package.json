@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
-    "highlight.js": "^11.11.1",
+    "highlight.js": "^11.13.0",
     "lucide-svelte": "^0.468.0",
     "marked": "^15.0.7",
     "mermaid": "^11.12.0",
