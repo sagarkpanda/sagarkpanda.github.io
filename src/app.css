@@ -835,7 +835,7 @@ h3{
   display:flex;
   justify-content:space-between;
   gap:20px;
-  padding:35px 0 60px;
+  padding:35px 0 16px;
   color:var(--muted);
   font-size:11px;
 }
@@ -2263,6 +2263,10 @@ html.dark .hljs-deletion{
     margin:7px 0;
   }
 
+  .footer span:last-child{
+    margin-bottom:0;
+  }
+
   .home{
     padding-top:25px;
   }
@@ -3105,4 +3109,16 @@ html.scroll-locked body{
     padding-left:12px;
     padding-right:12px;
   }
+}
+
+/* Footer sits at the very bottom of the page; keep its right edge clear of the back-to-top button */
+@media (min-width:801px) and (max-width:1200px){
+  .footer{
+    padding-right:56px;
+  }
+}
+
+/* Mermaid appends an empty tooltip div after the footer; it is unused here and left a gap below the footer */
+.mermaidTooltip{
+  display:none;
 }
