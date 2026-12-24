@@ -833,11 +833,9 @@ h3{
 
 .footer{
   display:flex;
-  align-items:center;
   justify-content:space-between;
   gap:20px;
-  padding:35px 0 4px;
-  margin:0;
+  padding:35px 0 60px;
   color:var(--muted);
   font-size:11px;
 }
@@ -2257,16 +2255,12 @@ html.dark .hljs-deletion{
   }
 
   .footer{
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:7px;
-    padding:25px 0 4px;
-    margin:0;
+    display:block;
   }
 
-  .footer > span{
-    margin:0;
+  .footer span{
+    display:block;
+    margin:7px 0;
   }
 
   .home{
@@ -2356,7 +2350,7 @@ html.dark .hljs-deletion{
 
   .page-shell{
     padding-top:30px;
-    padding-bottom:0;
+    padding-bottom:60px;
   }
 
 
@@ -2417,6 +2411,10 @@ html.dark .hljs-deletion{
     gap:7px;
   }
 
+  .footer{
+    flex-direction:column;
+  }
+
 }
 
 
@@ -2440,8 +2438,6 @@ body {
 .footer-shell {
   width: 100%;
   margin-top: auto;
-  margin-bottom: 0;
-  padding-bottom: 0;
 }
 
 
@@ -3111,14 +3107,28 @@ html.scroll-locked body{
   }
 }
 
-/* Footer sits at the very bottom of the page; keep its right edge clear of the back-to-top button */
-@media (min-width:801px) and (max-width:1200px){
-  .footer{
-    padding-right:56px;
+/* Divider above the footer text.
+   On pages that end with a section, the divider used to be that section's bottom border, far from the
+   footer text. It is now the footer's own top border, drawn 23px lower (12px above the text), and the
+   footer text itself stays exactly where it was. Pages that end with an article have no divider and
+   are untouched. */
+main > .section:last-child{
+  border-bottom:0;
+}
+
+.site-content:has(main > .section:last-child) + .footer-shell .footer{
+  margin-top:23px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+
+@media (max-width:800px){
+  .site-content:has(main > .section:last-child) + .footer-shell .footer{
+    margin-top:30px;
+  }
+
+  .site-content:has(main > .section:last-child) + .footer-shell .footer span:first-child{
+    margin-top:0;
   }
 }
 
-/* Mermaid appends an empty tooltip div after the footer; it is unused here and left a gap below the footer */
-.mermaidTooltip{
-  display:none;
-}
