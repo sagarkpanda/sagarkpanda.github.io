@@ -1,0 +1,1 @@
+import"./Bzak7iHL.js";import{p as e,b as i,C as p,i as n,a as m,g as d,u as c}from"./DhMMEDdC.js";import{h}from"./0J6rHPg9.js";import{h as f}from"./CfxkY0dC.js";function J(l,a){e(a,!0);let t=c(()=>JSON.stringify(a.data).replace(/</g,"\\u003c"));f("hjdz75",s=>{var r=p(),o=n(r);h(o,()=>`<script type="application/ld+json">${d(t)}<\/script>`),m(s,r)}),i()}export{J};
