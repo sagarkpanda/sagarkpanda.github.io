@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Code2 } from 'lucide-svelte';
+  import { Code2 } from '@lucide/svelte';
   import iconKeys from './tech-icons.json';
 
   let { name, size = 17 }: { name: string; size?: number } = $props();
