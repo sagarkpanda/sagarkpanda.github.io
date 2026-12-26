@@ -7,3 +7,4 @@ build/
 !.env.example
 .DS_Store
 search-index.json
+static/icons/tech.svg

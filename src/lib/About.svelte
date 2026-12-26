@@ -2,7 +2,7 @@
   import Section from '$lib/Section.svelte';
   import TechIcon from '$lib/TechIcon.svelte';
   import OpenToWorkCard from '$lib/OpenToWorkCard.svelte';
-  import { Activity, Boxes, Cloud, GitBranch, Layers3, ShieldCheck } from 'lucide-svelte';
+  import { Activity, Boxes, Cloud, GitBranch, Layers, ShieldCheck } from '@lucide/svelte';
   let { headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' } = $props();
   const skillGroups = [
     { name: 'Cloud Platforms', icon: 'cloud', skills: ['AWS', 'Azure'] },
@@ -34,7 +34,7 @@
     <div class="skill-categories">
       {#each skillGroups as group}
         <div class="skill-category">
-          <div class="skill-category-head"><span class="skill-category-icon" aria-hidden="true">{#if group.icon === 'cloud'}<Cloud size={19}/>{:else if group.icon === 'boxes'}<Boxes size={19}/>{:else if group.icon === 'activity'}<Activity size={19}/>{:else if group.icon === 'git-branch'}<GitBranch size={19}/>{:else if group.icon === 'layers'}<Layers3 size={19}/>{:else}<ShieldCheck size={19}/>{/if}</span><strong>{group.name}</strong></div>
+          <div class="skill-category-head"><span class="skill-category-icon" aria-hidden="true">{#if group.icon === 'cloud'}<Cloud size={19}/>{:else if group.icon === 'boxes'}<Boxes size={19}/>{:else if group.icon === 'activity'}<Activity size={19}/>{:else if group.icon === 'git-branch'}<GitBranch size={19}/>{:else if group.icon === 'layers'}<Layers size={19}/>{:else}<ShieldCheck size={19}/>{/if}</span><strong>{group.name}</strong></div>
           <div class="skill-items">{#each group.skills as skill}<span class="skill-item"><TechIcon name={skill} size={17}/>{skill}</span>{/each}</div>
         </div>
       {/each}

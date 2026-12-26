@@ -2,7 +2,7 @@
 date: '2026-06-02T19:30:10+05:30'
 draft: false
 title: 'Observability 101: Understanding Metrics, Traces and Logs'
-description: Part 1 - Get to know the 3 pillars and 4 golden signals of distrubuted observability
+description: Part 1 - Get to know the 3 pillars and 4 golden signals of distributed observability
 cover: https://i.ibb.co/Qjqd7Syh/x.jpg
 tags:
 - monitoring

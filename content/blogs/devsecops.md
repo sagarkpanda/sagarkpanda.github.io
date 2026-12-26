@@ -40,7 +40,7 @@ The separation is intentional. The application repository owns the security of t
 
 1. [*Part I: Application Security*](#part-i)
 2. [*Part II: Platform Security*](#part-ii)
-3. [*Part III: General Concepts & End-to-End Flow*](#part-iii)
+3. [*Part III: General Concepts & End-to-End Flow*](#e2e-flow)
 4. [*Deployment & Setup*](#deployment)
 5. [*Key Takeaways*](#takeaways)
 6. [*Troubleshooting*](#troubleshooting)

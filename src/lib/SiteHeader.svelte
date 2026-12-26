@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { afterNavigate } from '$app/navigation';
-  import { Sun, Moon } from 'lucide-svelte';
+  import { Sun, Moon } from '@lucide/svelte';
   import TechIcon from '$lib/TechIcon.svelte';
   import SearchButton from '$lib/SearchButton.svelte';
   import { site } from '$lib/site';
