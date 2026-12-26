@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Code2 } from '@lucide/svelte';
+  import { CodeXml } from '@lucide/svelte';
   import iconKeys from './tech-icons.json';
 
   let { name, size = 17 }: { name: string; size?: number } = $props();
@@ -34,7 +34,7 @@
     <use href={`/icons/tech.svg#${symbol}`} />
   </svg>
 {:else}
-  <Code2 size={size} aria-hidden="true"/>
+  <CodeXml size={size} aria-hidden="true"/>
 {/if}
 
 <style>
