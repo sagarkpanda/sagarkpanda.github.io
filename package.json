@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --host 0.0.0.0",
-    "predev": "node generate-search-index.mjs",
+    "predev": "node generate-search-index.mjs && node generate-icon-sprite.mjs",
     "build": "vite build",
     "prebuild": "node generate-search-index.mjs && node generate-icon-sprite.mjs",
     "preview": "vite preview",
@@ -29,9 +29,9 @@
     "vite": "^6.2.0"
   },
   "dependencies": {
+    "@lucide/svelte": "^1.96.0",
     "gray-matter": "^4.0.3",
     "highlight.js": "^11.11.1",
-    "lucide-svelte": "^0.468.0",
     "marked": "^15.0.7",
     "mermaid": "^11.12.0",
     "simple-icons": "^16.30.0",

@@ -3,7 +3,7 @@
   import { goto, pushState } from '$app/navigation';
   import { page } from '$app/state';
   import { lockScroll } from '$lib/scrollLock';
-  import { Search, X } from 'lucide-svelte';
+  import { Search, X } from '@lucide/svelte';
 
   type SearchItem = {
     title: string;
