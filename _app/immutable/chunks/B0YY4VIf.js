@@ -1,1 +1,0 @@
-import"./xihTtKlq.js";import{D as e,F as t,K as n,O as r,Q as i,_ as a,et as o,tt as s,x as c}from"./Bf9sbZwh.js";function l(l,u){s(u,!0);let d=i(()=>JSON.stringify(u.data).replace(/</g,`\\u003c`));a(`hjdz75`,i=>{var a=r(),o=n(a);c(o,()=>`<script type="application/ld+json">${t(d)}<\/script>`),e(i,a)}),o()}export{l as t};

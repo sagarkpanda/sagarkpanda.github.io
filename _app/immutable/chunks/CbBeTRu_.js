@@ -1,1 +1,0 @@
-import{n}from"./DsF7k-Jl.js";import{t}from"./0eHa-FAy.js";var e=n((n,e)=>{let r;return e===`sandbox`&&(r=t(`#i`+n)),t(e===`sandbox`?r.nodes()[0].contentDocument.body:`body`).select(`[id="${n}"]`)},`getDiagramElement`);export{e as t};
