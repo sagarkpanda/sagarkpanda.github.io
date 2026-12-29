@@ -6,7 +6,15 @@
 
   const status = $derived(page.status);
   const isNotFound = $derived(status === 404);
-  const path = $derived(page.url.pathname);
+  // Show the address the way it was typed (%20 -> space); Svelte escapes it, so it is shown as plain text.
+  const decode = (value: string) => {
+    try {
+      return decodeURIComponent(value);
+    } catch {
+      return value;
+    }
+  };
+  const path = $derived(decode(page.url.pathname));
 
   let entries = $state<Entry[]>([]);
 
