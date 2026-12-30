@@ -23,6 +23,8 @@ env:
 
 jobs:
   build:
+    name: Build
+
     # Only allow PRs originating from this repository
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
 
@@ -63,6 +65,25 @@ jobs:
           }
 
           echo "Build output verified successfully"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: svelte-build
+          path: ./out
+          retention-days: 1
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: svelte-build
+          path: out
 
       - name: Deploy to svelte-pages branch
         env:
@@ -106,8 +127,6 @@ jobs:
           # Commit only when files have changed
           if ! git diff --cached --quiet; then
             git commit -m "Update Deployment: ${GITHUB_SHA}"
-
-            # Push without overwriting existing history
             git push origin svelte-pages
           else
             echo "No deployment changes detected"
