@@ -3106,3 +3106,33 @@ html.scroll-locked body{
     padding-right:12px;
   }
 }
+
+/* 404 page */
+.not-found-block{
+  margin-top:34px;
+}
+
+.not-found-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+
+.not-found-list{
+  display:grid;
+  gap:12px;
+  margin:12px 0 0;
+  padding:0;
+  list-style:none;
+}
+
+.not-found-list span{
+  display:block;
+  color:var(--muted);
+}
+
+/* dates of the recent posts: that list is always the last block on the 404 page */
+.not-found-block:last-child .not-found-list span{
+  color:var(--accent);
+}

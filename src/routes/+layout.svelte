@@ -1,4 +1,3 @@
-
 <script lang="ts">
   import '../app.css';
   import SiteHeader from '$lib/SiteHeader.svelte';
@@ -34,11 +33,6 @@
 
 <svelte:head>
   <title>Sagar Panda | DevOps &amp; Cloud Engineer</title>
-
-  <link rel="icon" href="/favicon.ico" sizes="48x48" />
-  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" sizes="any" />
-  <link rel="apple-touch-icon" href="/images/favicon-180x180.png" sizes="180x180" />
-  <link rel="manifest" href="/site.webmanifest" />
 
   <meta
     property="og:site_name"

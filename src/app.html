@@ -6,6 +6,11 @@
     <meta name="theme-color" content="#171c1a" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="author" content="Sagar Panda" />
+    <!-- Favicons and manifest live here (not in +layout.svelte) so the static 404.html shell has them before any JavaScript runs -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/images/favicon-180x180.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
     <script>try{const t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
     <script async defer data-website-id="d54a4c4b-cf7c-4d93-a5dd-2bba2c2edb50" src="https://data.sagarpanda.com/data.js" data-host-url="https://data.sagarpanda.com" data-domains="sagarpanda.com"></script>
     %sveltekit.head%
