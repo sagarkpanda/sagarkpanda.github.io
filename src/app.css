@@ -3131,3 +3131,8 @@ html.scroll-locked body{
   display:block;
   color:var(--muted);
 }
+
+/* dates of the recent posts: that list is always the last block on the 404 page */
+.not-found-block:last-child .not-found-list span{
+  color:var(--accent);
+}
